@@ -1,0 +1,215 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &7411500621167915268
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_Name
+      value: cuthuong
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      propertyPath: m_TagString
+      value: Obstacle
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6195050330027470143}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1267278468521996742}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2292216112806219131}
+  m_SourcePrefab: {fileID: 100100000, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+--- !u!4 &7012185921129912047 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+  m_PrefabInstance: {fileID: 7411500621167915268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7645873421217287253 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a801a2e35efde0c4a91d22c6568250ff, type: 3}
+  m_PrefabInstance: {fileID: 7411500621167915268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6195050330027470143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645873421217287253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b868ecbf4cbfd64ea40eac179ef81b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  trafficTouchTolerance: 0.2
+  modelRoot: {fileID: 7012185921129912047}
+  modelHeight: 2
+  cachedModelRoot: {fileID: 7012185921129912047}
+  modelRootInitialLocalPosition: {x: 0, y: 0.5, z: 0}
+  minSpeed: 65
+  maxSpeed: 65
+  playerSpeedMultiplier: 2
+  speedBonusOverPlayer: 8
+  maxAmbulanceSpeed: 120
+  catchUpDistance: 25
+  catchUpSpeedBonus: 10
+  maintainMinimumRunningSpeed: 1
+  maintainCurrentSpeed: 1
+  accelerationSmoothTime: 0.5
+  useFixedSpeed: 0
+  fixedSpeed: 35
+  leftLaneX: -6
+  centerLaneX: 0
+  rightLaneX: 6
+  laneSnapSpeed: 15
+  lifetime: 12
+  despawnBehindDistance: 100
+  despawnAheadDistance: 250
+  playerCollisionRadius: 4
+  playerCollisionForwardDistance: 3.5
+  collisionStartDelay: 0.2
+  playerHitCooldown: 2
+  playerUpForce: 12
+  playerForwardForce: 35
+  forcePositivePlayerZ: 1
+  trafficCollisionRadius: 1
+  trafficCollisionForwardDistance: 22
+  trafficForwardForce: 38
+  trafficUpForce: 5
+  trafficSideForce: 7
+  trafficHitCooldown: 0.35
+  trafficMinForwardDistance: -1
+  ignorePhotonTraffic: 1
+  launchedLinearDamping: 0.15
+  launchedAngularDamping: 2.5
+  allowTrafficRotation: 1
+  trafficTorque: 1.5
+  trafficPhysicsLifetime: 3.5
+  photonAmbulanceUpForce: 28
+  photonAmbulanceForwardForce: 18
+  photonAmbulanceSideForce: 5
+  photonAmbulanceLinearDamping: 0.15
+  photonAmbulanceAngularDamping: 2.5
+  allowPhotonAmbulanceRotation: 1
+  photonAmbulanceTorque: 2.1
+  photonAmbulancePhysicsLifetime: 4
+  rotationSpeed: 10
+  modelYRotationOffset: 90
+  ambulanceEngineClip: {fileID: 8300000, guid: 538fc624182baca42be1ecb38faca582, type: 3}
+  engineVolume: 0.833
+  engineLoop: 1
+  engineMinDistance: 5
+  engineMaxDistance: 45
+  forceCreateEngineAudio: 1
+  collisionEffectPrefab: {fileID: 5490609141483239431, guid: 4d032c166c00c8842a623d58cfd82698, type: 3}
+--- !u!54 &1267278468521996742
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645873421217287253}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 116
+  m_CollisionDetection: 0
+--- !u!65 &2292216112806219131
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7645873421217287253}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 16.39, y: 7.41, z: 5.38}
+  m_Center: {x: 1.33, y: 2.67, z: 0}

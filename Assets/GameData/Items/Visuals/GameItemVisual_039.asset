@@ -16,8 +16,8 @@ MonoBehaviour:
   itemId: 39
   characterId: PLAYER
   anchor: 0
-  prefab: {fileID: 0}
-  localPosition: {x: 0, y: 0.8, z: 0}
-  localRotation: {x: 0, y: 0, z: 0}
+  prefab: {fileID: 194808298947426167, guid: abc42eb23046e204ea8ec09550d24de7, type: 3}
+  localPosition: {x: 1.5, y: 0.8, z: -1}
+  localRotation: {x: 0, y: 180, z: 0}
   localScale: {x: 0.6, y: 0.6, z: 0.6}
   enabled: 1

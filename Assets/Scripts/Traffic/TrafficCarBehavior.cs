@@ -158,6 +158,7 @@ public class TrafficCarBehavior : MonoBehaviour
     //=========================================================
 
     private TrafficVehicle vehicle;
+    private Transform movementFrame;
 
     private bool isChangingLane;
 
@@ -226,6 +227,22 @@ public class TrafficCarBehavior : MonoBehaviour
         }
     }
 
+    /// <summary>Uses the same local road frame as TrafficVehicle without replacing its AI.</summary>
+    public void SetMovementFrame(Transform frame)
+    {
+        movementFrame = frame;
+    }
+
+    /// <summary>Configures this existing traffic AI for the menu road's lane coordinates.</summary>
+    public void SetLaneLayout(float left, float center, float right, int initialLane)
+    {
+        leftLaneX = left;
+        centerLaneX = center;
+        rightLaneX = right;
+        laneIndex = Mathf.Clamp(initialLane, 0, 2);
+        targetLane = laneIndex;
+    }
+
 
     //=========================================================
     // REGISTRY
@@ -277,8 +294,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
         SnapToLane();
 
-        transform.rotation =
-            Quaternion.identity;
+        SetNormalRotation();
     }
 
 
@@ -341,8 +357,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
         SnapToLane();
 
-        transform.rotation =
-            Quaternion.identity;
+        SetNormalRotation();
     }
 
 
@@ -360,9 +375,53 @@ public class TrafficCarBehavior : MonoBehaviour
             return;
         }
 
-        Vector3 position = transform.position;
+        Vector3 position = GetFramePosition(transform.position);
         position.x = laneX;
-        transform.position = position;
+        transform.position = GetWorldPosition(position);
+    }
+
+    private Vector3 GetFramePosition(Vector3 worldPosition)
+    {
+        return movementFrame != null
+            ? movementFrame.InverseTransformPoint(worldPosition)
+            : worldPosition;
+    }
+
+    private Vector3 GetWorldPosition(Vector3 framePosition)
+    {
+        return movementFrame != null
+            ? movementFrame.TransformPoint(framePosition)
+            : framePosition;
+    }
+
+    private Vector3 GetOtherFramePosition(TrafficCarBehavior other)
+    {
+        if (other == null)
+            return Vector3.zero;
+
+        Vector3 worldPosition = other.vehicle != null
+            ? new Vector3(other.vehicle.PhysicsPositionX,
+                other.vehicle.PhysicsPositionY, other.vehicle.PhysicsPositionZ)
+            : other.transform.position;
+        return movementFrame != null
+            ? movementFrame.InverseTransformPoint(worldPosition)
+            : worldPosition;
+    }
+
+    private Vector3 GetSelfFramePosition()
+    {
+        if (vehicle != null)
+            return new Vector3(vehicle.PhysicsPositionX,
+                vehicle.PhysicsPositionY, vehicle.PhysicsPositionZ);
+        return GetFramePosition(transform.position);
+    }
+
+    private void SetNormalRotation()
+    {
+        if (movementFrame != null)
+            transform.localRotation = Quaternion.identity;
+        else
+            transform.rotation = Quaternion.identity;
     }
 
 
@@ -942,7 +1001,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float xDistance =
                 Mathf.Abs(
-                    other.transform.position.x -
+                    GetOtherFramePosition(other).x -
                     laneX
                 );
 
@@ -1054,7 +1113,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float xDistance =
                 Mathf.Abs(
-                    other.transform.position.x -
+                    GetOtherFramePosition(other).x -
                     targetX
                 );
 
@@ -1161,7 +1220,7 @@ public class TrafficCarBehavior : MonoBehaviour
         float startX =
             vehicle != null
                 ? vehicle.PhysicsPositionX
-                : transform.position.x;
+                : GetSelfFramePosition().x;
 
         float targetX =
             GetLaneX(
@@ -1222,7 +1281,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
 
             float otherX =
-                other.transform.position.x;
+                GetOtherFramePosition(other).x;
 
 
             if (
@@ -1236,8 +1295,8 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float zDistance =
                 Mathf.Abs(
-                    other.transform.position.z -
-                    transform.position.z
+                    GetOtherFramePosition(other).z -
+                    GetSelfFramePosition().z
                 );
 
 
@@ -1346,7 +1405,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float xDistance =
                 Mathf.Abs(
-                    other.transform.position.x -
+                    GetOtherFramePosition(other).x -
                     laneX
                 );
 
@@ -1418,7 +1477,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
 
         return GetForwardDistanceFromPosition(
-            other.transform.position
+            GetOtherFramePosition(other)
         );
     }
 
@@ -1429,7 +1488,7 @@ public class TrafficCarBehavior : MonoBehaviour
     {
         float raw =
             position.z -
-            transform.position.z;
+            GetSelfFramePosition().z;
 
 
         if (TravelDirection >= 0)
@@ -1582,7 +1641,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float xDistance =
                 Mathf.Abs(
-                    other.transform.position.x -
+                    GetOtherFramePosition(other).x -
                     laneX
                 );
 
@@ -1692,7 +1751,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float xDistance =
                 Mathf.Abs(
-                    other.transform.position.x -
+                    GetOtherFramePosition(other).x -
                     targetX
                 );
 
@@ -1775,7 +1834,7 @@ public class TrafficCarBehavior : MonoBehaviour
         float startX =
             vehicle != null
                 ? vehicle.PhysicsPositionX
-                : transform.position.x;
+                : GetSelfFramePosition().x;
 
 
         float targetX =
@@ -1828,7 +1887,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
 
             float otherX =
-                other.transform.position.x;
+                GetOtherFramePosition(other).x;
 
 
             if (
@@ -1844,8 +1903,8 @@ public class TrafficCarBehavior : MonoBehaviour
 
             float zDistance =
                 Mathf.Abs(
-                    other.transform.position.z -
-                    transform.position.z
+                    GetOtherFramePosition(other).z -
+                    GetSelfFramePosition().z
                 );
 
 
@@ -1911,7 +1970,7 @@ public class TrafficCarBehavior : MonoBehaviour
         laneStartX =
             vehicle != null
                 ? vehicle.PhysicsPositionX
-                : transform.position.x;
+                : GetSelfFramePosition().x;
 
 
         laneTargetX =
@@ -2068,13 +2127,13 @@ public class TrafficCarBehavior : MonoBehaviour
             else
             {
                 Vector3 position =
-                    transform.position;
+                    GetFramePosition(transform.position);
 
                 position.x =
                     laneTargetX;
 
                 transform.position =
-                    position;
+                    GetWorldPosition(position);
             }
 
             laneIndex =
@@ -2310,7 +2369,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
 
         Vector3 playerPosition =
-            player.transform.position;
+            GetFramePosition(player.transform.position);
 
 
         float zDistance =
@@ -2408,7 +2467,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
         float zDistance =
             GetForwardDistanceFromPosition(
-                player.transform.position
+                GetFramePosition(player.transform.position)
             );
 
 
@@ -2427,7 +2486,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
         return
             Mathf.Abs(
-                player.transform.position.x -
+                GetFramePosition(player.transform.position).x -
                 laneX
             ) <
             playerLaneTolerance;
@@ -2451,7 +2510,7 @@ public class TrafficCarBehavior : MonoBehaviour
 
 
         Vector3 playerPosition =
-            player.transform.position;
+            GetFramePosition(player.transform.position);
 
 
         float zDistance =
@@ -2672,7 +2731,7 @@ public class TrafficCarBehavior : MonoBehaviour
                 new Vector3(
                     lanes[i],
                     transform.position.y,
-                    transform.position.z
+                    GetSelfFramePosition().z
                 ),
                 0.35f
             );
@@ -2687,12 +2746,12 @@ public class TrafficCarBehavior : MonoBehaviour
             new Vector3(
                 currentX,
                 transform.position.y,
-                transform.position.z
+                GetSelfFramePosition().z
             ),
             new Vector3(
                 currentX,
                 transform.position.y,
-                transform.position.z +
+                GetSelfFramePosition().z +
                 decisionDistance
             )
         );

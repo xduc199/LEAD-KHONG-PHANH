@@ -19,7 +19,7 @@ MonoBehaviour:
   category: 0
   subCategory: Lead
   rarity: 1
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 5dbe748f105af204ab0967f63c88ecfa, type: 3}
   prefab: {fileID: 6326726421732722259, guid: f75c19668fc858846b7f674461c35023, type: 3}
   visualId: VISUAL_ITEM_004
   purchasable: 1

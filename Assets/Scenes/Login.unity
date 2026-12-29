@@ -962,7 +962,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de2b7c328d47536468475535278e6b8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  clientId: 915020306731-7drg3vrgms83smqqk0it19puta798mgs.apps.googleusercontent.com
+  clientId:
   clientSecret:
   callbackPort: 45837
   redirectPath: /oauth2callback/

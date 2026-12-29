@@ -15,6 +15,7 @@ public class TrafficVehicle : MonoBehaviour
     [SerializeField] private float vehicleHeightY = 0f;
 
     private Transform playerTransform;
+    private Transform movementFrame;
     private float estimatedPlayerSpeed = 15f;
     private float lastPlayerZ;
     private bool playerSpeedInitialized;
@@ -52,13 +53,13 @@ public class TrafficVehicle : MonoBehaviour
 
     // Single source of truth for TrafficCarBehavior.
     public float PhysicsPositionX =>
-        rb != null ? rb.position.x : transform.position.x;
+        GetFramePosition(rb != null ? rb.position : transform.position).x;
 
     public float PhysicsPositionY =>
-        rb != null ? rb.position.y : transform.position.y;
+        GetFramePosition(rb != null ? rb.position : transform.position).y;
 
     public float PhysicsPositionZ =>
-        rb != null ? rb.position.z : transform.position.z;
+        GetFramePosition(rb != null ? rb.position : transform.position).z;
 
     public float VehicleHeightY => vehicleHeightY;
 
@@ -76,11 +77,11 @@ public class TrafficVehicle : MonoBehaviour
         FindPlayer();
         PrepareRigidbody();
 
-        Vector3 initialPosition = rb.position;
+        Vector3 initialPosition = GetFramePosition(rb.position);
         initialPosition.y = vehicleHeightY;
 
         if (IsFinite(initialPosition))
-            rb.position = initialPosition;
+            rb.position = GetWorldPosition(initialPosition);
 
         desiredLaneX = rb.position.x;
         desiredLaneXInitialized = true;
@@ -143,7 +144,7 @@ public class TrafficVehicle : MonoBehaviour
         if (rb == null)
             return;
 
-        Vector3 current = rb.position;
+        Vector3 current = GetFramePosition(rb.position);
         float direction = moveForward ? 1f : -1f;
 
         Vector3 next = current;
@@ -162,7 +163,7 @@ public class TrafficVehicle : MonoBehaviour
         if (!IsFinite(next))
             return;
 
-        rb.MovePosition(next);
+        rb.MovePosition(GetWorldPosition(next));
     }
 
     private static bool IsFinite(Vector3 value)
@@ -192,21 +193,21 @@ public class TrafficVehicle : MonoBehaviour
 
         if (rb == null)
         {
-            Vector3 fallback = transform.position;
+            Vector3 fallback = GetFramePosition(transform.position);
             fallback.x = x;
             fallback.y = vehicleHeightY;
-            transform.position = fallback;
+            transform.position = GetWorldPosition(fallback);
             return;
         }
 
-        Vector3 position = rb.position;
+        Vector3 position = GetFramePosition(rb.position);
         position.x = x;
         position.y = vehicleHeightY;
 
         if (!IsFinite(position))
             return;
 
-        rb.position = position;
+        rb.position = GetWorldPosition(position);
         Physics.SyncTransforms();
     }
 
@@ -220,14 +221,64 @@ public class TrafficVehicle : MonoBehaviour
         if (isKnocked || rb == null)
             return;
 
-        Vector3 position = rb.position;
+        Vector3 position = GetFramePosition(rb.position);
         position.y = vehicleHeightY;
 
         if (!IsFinite(position))
             return;
 
-        rb.position = position;
+        rb.position = GetWorldPosition(position);
         Physics.SyncTransforms();
+    }
+
+    /// <summary>Sets the local coordinate frame used by this vehicle's existing AI.</summary>
+    public void SetMovementFrame(Transform frame)
+    {
+        if (movementFrame == frame)
+            return;
+
+        Vector3 localPosition = GetFramePosition(
+            rb != null ? rb.position : transform.position);
+        movementFrame = frame;
+        localPosition = GetFramePosition(
+            rb != null ? rb.position : transform.position);
+        desiredLaneX = localPosition.x;
+        desiredLaneXInitialized = true;
+    }
+
+    /// <summary>Places the vehicle at a position in its movement frame.</summary>
+    public void SetFramePosition(Vector3 localPosition)
+    {
+        if (!IsFinite(localPosition))
+            return;
+
+        desiredLaneX = localPosition.x;
+        desiredLaneXInitialized = true;
+        vehicleHeightY = localPosition.y;
+
+        Vector3 worldPosition = GetWorldPosition(localPosition);
+        if (rb == null)
+        {
+            transform.position = worldPosition;
+            return;
+        }
+
+        rb.position = worldPosition;
+        Physics.SyncTransforms();
+    }
+
+    private Vector3 GetFramePosition(Vector3 worldPosition)
+    {
+        return movementFrame != null
+            ? movementFrame.InverseTransformPoint(worldPosition)
+            : worldPosition;
+    }
+
+    private Vector3 GetWorldPosition(Vector3 framePosition)
+    {
+        return movementFrame != null
+            ? movementFrame.TransformPoint(framePosition)
+            : framePosition;
     }
 
     private void FindPlayer()

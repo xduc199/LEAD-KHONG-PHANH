@@ -6021,7 +6021,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: c04b8d11456391e4ea2e6a22f392643c, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -6902,7 +6902,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   playerTransform: {fileID: 1734020573}
-  ambulancePrefab: {fileID: 7337677274896338777, guid: bd159bba1460f9d459184d712eb0f77d, type: 3}
+  ambulancePrefab: {fileID: 1923416707070910414, guid: 45d8f1cc7b947d948b892c4c7bf17bc4, type: 3}
   leftLaneX: -6.5
   centerLaneX: 0
   rightLaneX: 6.5
@@ -8021,7 +8021,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 277703267, guid: 940aea11df6d39c44ae5b94a29bf777e, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -14044,11 +14044,6 @@ MonoBehaviour:
     roadY: -0.5
     weight: 20
     enabled: 1
-  - biomeName: 4
-    roadPrefab: {fileID: 3412069498187461383, guid: 0fe2a0e2664698d40ae6a0d035896860, type: 3}
-    roadY: -0.5
-    weight: 20
-    enabled: 0
   randomBiome: 1
   heavenRoadPrefab: {fileID: 1933620704570957103, guid: c543589972607514f92c5c65e2a5718a, type: 3}
   heavenRoadY: 49.5
@@ -19588,7 +19583,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 543549e99afa310458b3b87ab87f783a, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -29964,7 +29959,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 21300000, guid: 5dbe748f105af204ab0967f63c88ecfa, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1

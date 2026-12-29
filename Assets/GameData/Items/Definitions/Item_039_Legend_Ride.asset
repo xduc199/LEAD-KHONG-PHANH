@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Item_039_Legend_Ride
   m_EditorClassIdentifier: 
   itemId: 39
-  itemName: "Xe Huy\u1EC1n Tho\u1EA1i 04"
+  itemName: "Xe B\xF2 Ho\xE0ng Anh"
   description: "Xe Huy\u1EC1n Tho\u1EA1i 04 - Vehicle Legendary"
   category: 0
   subCategory: "Huy\u1EC1n Tho\u1EA1i"
   rarity: 4
   icon: {fileID: 0}
-  prefab: {fileID: 0}
+  prefab: {fileID: 194808298947426167, guid: abc42eb23046e204ea8ec09550d24de7, type: 3}
   visualId: VISUAL_ITEM_039
   purchasable: 1
   price: 2000
